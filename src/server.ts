@@ -28,8 +28,19 @@ const FRONTEND_DIR = process.env.FRONTEND_DIR || path.resolve('./public');
 app.use(cors());
 app.use(express.json());
 
-// Serve cached images and pre-rendered slide HTML
-app.use('/static', express.static(path.resolve(CACHE_DIR)));
+// Serve cached images and pre-rendered slide HTML.
+// Only whitelisted public assets are exposed — CACHE_DIR also holds
+// content.json, rotation.json, and msg-session.json (auth cookies), which
+// must never be reachable over HTTP.
+const CACHE_DIR_RESOLVED = path.resolve(CACHE_DIR);
+app.use('/static/images', express.static(path.join(CACHE_DIR_RESOLVED, 'images')));
+for (const filename of ['buienradar.gif', 'msg.png', 'verkeerplaza-map.png']) {
+  app.get(`/static/${filename}`, (_req, res) => {
+    res.sendFile(path.join(CACHE_DIR_RESOLVED, filename), (err) => {
+      if (err) res.status(404).end();
+    });
+  });
+}
 app.use('/slides', (req, res, next) => {
   if (req.path === '/manifest.json') {
     res.setHeader('Cache-Control', 'no-cache, no-store');

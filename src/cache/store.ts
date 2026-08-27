@@ -47,9 +47,3 @@ export function updateCache(partial: Partial<CacheStore>): void {
   memory = { ...memory, ...partial, lastRefresh: new Date().toISOString() };
   saveCache();
 }
-
-export function isCacheStale(maxAgeMinutes = 35): boolean {
-  if (!memory.lastRefresh) return true;
-  const age = Date.now() - new Date(memory.lastRefresh).getTime();
-  return age > maxAgeMinutes * 60 * 1000;
-}

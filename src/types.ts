@@ -1,11 +1,3 @@
-export type SlideType =
-  | 'weather'
-  | 'buienradar'
-  | 'news'
-  | 'traffic'
-  | 'iframe'
-  | 'placeholder';
-
 export interface WeatherDay {
   date: string;        // ISO date
   weekday: string;     // 'Maandag' etc.
@@ -47,25 +39,6 @@ export interface TrafficJam {
 export interface TrafficData {
   jams: TrafficJam[];
   fetchedAt: string;
-}
-
-export interface SlideDefinition {
-  id: string;
-  type: SlideType;
-  label: string;
-  // type-specific payloads
-  weather?: WeatherData;
-  article?: NewsArticle;
-  traffic?: TrafficData;
-  iframeUrl?: string;
-  placeholderTitle?: string;
-  placeholderIcon?: string;
-}
-
-export interface ContentResponse {
-  slides: SlideDefinition[];
-  rotation: number;
-  generatedAt: string;
 }
 
 export interface StatusResponse {

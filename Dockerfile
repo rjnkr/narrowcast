@@ -1,5 +1,5 @@
 # ── Build stage ───────────────────────────────────────────────────────────────
-FROM node:20-slim AS builder
+FROM node:24-slim AS builder
 
 WORKDIR /app
 COPY package*.json tsconfig.json ./
@@ -8,7 +8,7 @@ COPY src ./src
 RUN npx tsc
 
 # ── Production stage ──────────────────────────────────────────────────────────
-FROM node:20-slim
+FROM node:24-slim
 
 # Chromium for Puppeteer
 RUN apt-get update && apt-get install -y \

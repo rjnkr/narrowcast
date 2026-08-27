@@ -123,18 +123,13 @@ export function renderSlides(): void {
     }
   });
 
-  // Traffic (time-gated)
-  const trafficFrom = process.env.TRAFFIC_FROM ?? '15:30';
-  if (nowMinutes >= minuteOfDay(trafficFrom)) {
-    write('traffic.html', renderTraffic(cache.traffic));
-    slides.push({ id: 'traffic', label: 'Verkeersinformatie', url: '/slides/traffic.html', duration: 60000 });
-  }
+  // Traffic
+  write('traffic.html', renderTraffic(cache.traffic));
+  slides.push({ id: 'traffic', label: 'Verkeersinformatie', url: '/slides/traffic.html', duration: 60000 });
 
-  // Flitsers + Spitsverwachting (after traffic, same time gate)
-  if (nowMinutes >= minuteOfDay(trafficFrom)) {
-    write('flitsers.html', renderFlitsers(cache.flitsers, cache.spits));
-    slides.push({ id: 'flitsers', label: 'Flitsers & Spitsverwachting', url: '/slides/flitsers.html' });
-  }
+  // Flitsers + Spitsverwachting
+  write('flitsers.html', renderFlitsers(cache.flitsers, cache.spits));
+  slides.push({ id: 'flitsers', label: 'Flitsers & Spitsverwachting', url: '/slides/flitsers.html' });
 
   // Buienradar
   write('buienradar.html', renderBuienradar());
