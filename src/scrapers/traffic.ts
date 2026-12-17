@@ -33,7 +33,7 @@ interface GeoFeature {
 export async function fetchTraffic(): Promise<TrafficData> {
   try {
     const res = await fetch(GEO_URL, { headers: { 'User-Agent': UA } });
-    if (!res.ok) throw new Error(`Infoplaza API ${res.status}`);
+    if (!res.ok) throw new Error(`Infoplaza API ${res.status} for ${GEO_URL}`);
 
     const geojson = await res.json() as { features: GeoFeature[] };
     const jams: TrafficJam[] = [];

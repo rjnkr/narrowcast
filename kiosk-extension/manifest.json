@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "MCSSE Kiosk Auto-Login",
+  "version": "1.0",
+  "description": "Auto-fills the Keycloak login form for the MCSSE traffic viewer using credentials fetched from the narrowcast server.",
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["https://mcsse-ext-auth.tidalis.com/*"],
+      "js": ["config.js", "content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

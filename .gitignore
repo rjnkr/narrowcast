@@ -13,6 +13,7 @@ section1-slides.json
 section2-slides.json
 applications.json
 notes.json
+kiosk-extension/config.js
 
 # ── Logs ──────────────────────────────────────────────────────────────────────
 *.log

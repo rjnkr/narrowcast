@@ -13,7 +13,7 @@ export async function fetchWeather(): Promise<WeatherData> {
     `&timezone=Europe%2FAmsterdam&forecast_days=5`;
 
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Weather API error: ${res.status}`);
+  if (!res.ok) throw new Error(`Weather API error ${res.status} for ${url}`);
   const json = await res.json() as {
     daily: {
       time: string[];

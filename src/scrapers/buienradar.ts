@@ -6,7 +6,7 @@ const CACHE_PATH = path.resolve(process.env.CACHE_DIR || './cache', 'buienradar.
 
 export async function fetchBuienradar(): Promise<void> {
   const res = await fetch(RADAR_URL);
-  if (!res.ok) throw new Error(`Buienradar fetch error: ${res.status}`);
+  if (!res.ok) throw new Error(`Buienradar fetch error ${res.status} for ${RADAR_URL}`);
   const buf = Buffer.from(await res.arrayBuffer());
   const dir = path.dirname(CACHE_PATH);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });

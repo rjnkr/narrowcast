@@ -7,7 +7,7 @@ export async function fetchSpitsverwachting(): Promise<SpitsData> {
     headers: { 'User-Agent': 'Mozilla/5.0' },
     signal: AbortSignal.timeout(10000),
   });
-  if (!res.ok) throw new Error(`[spits] RWS fetch error ${res.status}`);
+  if (!res.ok) throw new Error(`[spits] RWS fetch error ${res.status} for ${API_URL}`);
 
   const data = await res.json() as any;
   const predictions: SpitsVerwachting[] = (data.results ?? []).map((r: any) => ({

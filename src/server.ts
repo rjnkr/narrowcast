@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
 dotenv.config();
 import express from 'express';
 import cors from 'cors';
@@ -41,12 +42,35 @@ for (const filename of ['buienradar.gif', 'msg.png', 'verkeerplaza-map.png']) {
     });
   });
 }
-app.use('/slides', (req, res, next) => {
-  if (req.path === '/manifest.json') {
-    res.setHeader('Cache-Control', 'no-cache, no-store');
-  } else {
-    res.setHeader('Cache-Control', 'public, max-age=900');
+// Which optional slides a client may see is decided here, server-side, from
+// its own ?display= query param — never shipped as client-side logic, so it
+// can't be read out of the frontend bundle. Slides are opted into by label
+// (case-insensitive); anything not in this set is always shown.
+const GATED_SLIDE_LABELS = new Set(['MSG', 'TRAFFIC', 'STATUS']);
+
+function requestedDisplayValues(req: express.Request): Set<string> {
+  const raw = req.query.display;
+  if (typeof raw !== 'string') return new Set();
+  return new Set(raw.split(',').map((v) => v.trim().toUpperCase()).filter(Boolean));
+}
+
+app.get('/slides/manifest.json', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store');
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(CACHE_DIR_RESOLVED, 'slides', 'manifest.json'), 'utf8'));
+    const requested = requestedDisplayValues(req);
+    manifest.slides = manifest.slides.filter((s: { label: string }) => {
+      const label = s.label.toUpperCase();
+      return !GATED_SLIDE_LABELS.has(label) || requested.has(label);
+    });
+    res.json(manifest);
+  } catch {
+    res.status(503).json({ error: 'manifest unavailable' });
   }
+});
+
+app.use('/slides', (req, res, next) => {
+  res.setHeader('Cache-Control', 'public, max-age=900');
   next();
 }, express.static(path.resolve(CACHE_DIR, 'slides')));
 

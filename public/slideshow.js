@@ -21,7 +21,7 @@ updateClock();
 // ── Manifest ──────────────────────────────────────────────────────────────────
 async function loadManifest() {
   try {
-    const res = await fetch('/slides/manifest.json', { cache: 'no-store' });
+    const res = await fetch('/slides/manifest.json' + window.location.search, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     applyManifest(data.slides);

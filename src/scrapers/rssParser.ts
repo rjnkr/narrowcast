@@ -53,6 +53,16 @@ function stripHtml(html: string): string {
   return decodeEntities(html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
 }
 
+function truncate(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text;
+  const cut = text.slice(0, maxLength);
+
+  const lastDot = cut.lastIndexOf('.');
+  if (lastDot > 0) return cut.slice(0, lastDot + 1);
+
+  return cut.trim();
+}
+
 export async function parseRss(
   url: string,
   source: NewsArticle['source'],
@@ -69,7 +79,7 @@ export async function parseRss(
   const articles = items.slice(0, limit).map((item) => {
     const title = stripHtml(extractText(item['title'] || ''));
     const rawDesc = extractText(item['description'] || item['content:encoded'] || '');
-    const summary = stripHtml(rawDesc).slice(0, 400);
+    const summary = truncate(stripHtml(rawDesc), 400);
     const articleUrl = extractText(item['link'] || item['guid'] || '');
     const publishedAt = extractText(item['pubDate'] || '');
     const imageUrl = extractImage(item);
